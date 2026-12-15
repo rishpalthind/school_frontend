@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
@@ -56,6 +57,11 @@ export default function AccountPage() {
           <AccountField label="Roles" value={user?.roles?.join(', ')} />
         </dl>
       </section>
+      {user?.roles?.includes('school_admin') && (
+        <Link href="/dashboard/billing" className="block rounded-xl border border-slate-200 bg-white px-4 py-3 text-center text-sm font-medium text-sky-700 shadow-sm">
+          Billing
+        </Link>
+      )}
       {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <button
         onClick={() => void signOut()}
